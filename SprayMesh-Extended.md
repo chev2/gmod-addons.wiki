@@ -1,0 +1,44 @@
+## Shared
+
+None
+
+## Server
+
+### (Hook) SprayMesh.ShouldAllowSpray
+Determines whether or not a spray should be placed.
+
+This is **serverside**, meaning if the spray is blocked, it will be blocked for all players.
+
+**Arguments**
+1. Player `ply`: The owner of the incoming spray.
+2. table `tr`: The `TraceResult` data of the incoming spray.
+
+**Returns**
+
+Return `false` to block the spray for all players, return anything else to allow it
+
+### (Hook) SprayMesh.OnSpraySent
+Called when a spray is sent to all connected players.
+
+**Arguments**
+1. Player `ply`: The owner of the spray.
+2. string `url`: The URL of the spray.
+3. Vector `hitpos`: The trace result hit position of the spray. In simplified terms, this is simply the spray's position in the world.
+
+**Returns**
+
+Does not return anything
+
+## Client
+
+### (Hook) SprayMesh.ClientShouldAllowSpray
+Determines whether or not a spray should be placed.
+
+This is **clientside**, meaning if the spray is blocked, it will only be blocked for that client.
+
+**Arguments**
+1. table `sprayData`: The SprayData table (contains things like the player's Steam ID 64, player name, spray position, normal, etc.)
+
+**Returns**
+
+Return `false` to block the spray for the client, return anything else to allow it
