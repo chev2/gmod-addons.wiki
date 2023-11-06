@@ -40,6 +40,24 @@ Called when a spray is sent to all connected players.
 
 Does not return anything
 
+**Example**
+
+Log placed sprays to ULX logs.
+
+```lua
+hook.Add("SprayMesh.OnSpraySent", "SprayMesh.LogPlacedSpraysToULX", function(ply, url, hitpos)
+    local formatMsg = Format(
+        "[SprayMesh Extended] %s (Steam ID %s) placed a spray at %s (URL: %s)",
+        ply:Nick(),
+        ply:SteamID64(),
+        hitpos,
+        url
+    )
+
+    ulx.logString(formatMsg)
+end)
+```
+
 ## Client
 
 ### (Hook) SprayMesh.ClientShouldAllowSpray
