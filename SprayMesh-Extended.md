@@ -17,6 +17,17 @@ This is **serverside**, meaning if the spray is blocked, it will be blocked for 
 
 Return `false` to block the spray for all players, return anything else to allow it
 
+**Example**
+
+This example blocks sprays for users who are muted (via ULX/ULib).
+
+```lua
+hook.Add("SprayMesh.ShouldAllowSpray", "SprayMesh.ULXMute", function(ply, tr)
+    -- Block this player from placing their spray if they are muted (via ULX)
+    if ply.gimp then return false end
+end)
+```
+
 ### (Hook) SprayMesh.OnSpraySent
 Called when a spray is sent to all connected players.
 
