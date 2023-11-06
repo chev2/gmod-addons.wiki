@@ -1,10 +1,14 @@
+# Hooks
+
+A list of hooks for SprayMesh Extended can be found here.
+
 ## Shared
 
 None
 
 ## Server
 
-### (Hook) SprayMesh.ShouldAllowSpray
+### SprayMesh.ShouldAllowSpray
 Determines whether or not a spray should be placed.
 
 This is **serverside**, meaning if the spray is blocked, it will be blocked for all players.
@@ -28,7 +32,7 @@ hook.Add("SprayMesh.ShouldAllowSpray", "SprayMesh.ULXMute", function(ply, tr)
 end)
 ```
 
-### (Hook) SprayMesh.OnSpraySent
+### SprayMesh.OnSpraySent
 Called when a spray is sent to all connected players.
 
 **Arguments**
@@ -60,7 +64,7 @@ end)
 
 ## Client
 
-### (Hook) SprayMesh.ClientShouldAllowSpray
+### SprayMesh.ClientShouldAllowSpray
 Determines whether or not a spray should be placed.
 
 This is **clientside**, meaning if the spray is blocked, it will only be blocked for that client.
